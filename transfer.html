@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Send Money - i-Monie</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+</head>
+
+<body style="padding-top: 80px;">
+    <div class="container" style="max-width: 550px;">
+        <div style="text-align: left; margin-bottom: 30px;">
+            <h1 style="margin: 0; font-size: 1.8rem;">Send Money</h1>
+            <p style="color: #718096; margin-top: 5px;">Transfer funds to i-Monie users or other Nigerian banks.
+            </p>
+        </div>
+
+        <div id="transfer-msg" class="signup-msg" style="margin-bottom: 20px; display: none;"></div>
+
+        <form id="transfer-form" style="text-align: left;">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="bank-select"
+                    style="display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568;">Select Bank</label>
+                <select id="bank-select" required
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none; background-color: white; cursor: pointer; font-family: inherit;">
+                    <option value="apex" selected>i-Monie</option>
+                    <option value="access">Access Bank</option>
+                    <option value="firstbank">First Bank of Nigeria</option>
+                    <option value="gtbank">Guaranty Trust Bank (GTB)</option>
+                    <option value="zenith">Zenith Bank</option>
+                    <option value="uba">United Bank for Africa (UBA)</option>
+                    <option value="kuda">Kuda Microfinance Bank</option>
+                    <option value="opay">OPay (Digital Bank)</option>
+                    <option value="moniepoint">Moniepoint Bank</option>
+                    <option value="stanbic">Stanbic IBTC Bank</option>
+                    <option value="sterling">Sterling Bank</option>
+                    <option value="wema">Wema Bank (ALAT)</option>
+                    <option value="fidelity">Fidelity Bank</option>
+                    <option value="union">Union Bank of Nigeria</option>
+                    <option value="fcmb">First City Monument Bank (FCMB)</option>
+                    <option value="ecobank">EcoBank Nigeria</option>
+                    <option value="polaris">Polaris Bank</option>
+                    <option value="providus">Providus Bank</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="recipient-account"
+                    style="display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568;">Account Number</label>
+                <input type="text" id="recipient-account" placeholder="Enter 10-digit account number" required
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none; transition: all 0.2s;">
+                <small id="recipient-preview"
+                    style="display: block; margin-top: 5px; color: #2e8b57; font-weight: 500; min-height: 1.2rem;"></small>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label for="currency-select"
+                    style="display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568;">Select Target
+                    Currency</label>
+                <select id="currency-select"
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none; background-color: white; cursor: pointer; font-family: inherit; margin-bottom: 20px;">
+                    <option value="USD" selected>US Dollar ($)</option>
+                    <option value="NGN">Nigerian Naira (₦)</option>
+                    <option value="GBP">British Pound (£)</option>
+                    <option value="EUR">Euro (€)</option>
+                    <option value="JPY">Japanese Yen (¥)</option>
+                    <option value="CAD">Canadian Dollar (C$)</option>
+                </select>
+
+                <label for="transfer-amount"
+                    style="display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568;">Amount to Send
+                    (USD)</label>
+                <div style="position: relative;">
+                    <span
+                        style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-weight: 600; color: #4a5568;">$</span>
+                    <input type="number" id="transfer-amount" step="0.01" min="0.01" placeholder="0.00" required
+                        style="width: 100%; padding: 12px 15px 12px 35px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                </div>
+                <div id="conversion-preview"
+                    style="margin-top: 10px; font-weight: 600; color: #2e8b57; font-size: 0.95rem; display: none;">
+                    Recipient receives: <span id="converted-amount">0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 5px;">
+                    <small id="current-balance" class="available-balance" style="color: #718096;">Available:
+                        $0.00</small>
+                    <button type="button" id="max-btn"
+                        style="background: none; border: none; color: #2e8b57; font-weight: 600; font-size: 0.8rem; cursor: pointer;">Send
+                        Max</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 30px;">
+                <label for="transfer-note"
+                    style="display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568;">Note
+                    (Optional)</label>
+                <input type="text" id="transfer-note" placeholder="e.g. Lunch, Rent"
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+            </div>
+
+            <button type="submit" id="confirm-transfer-btn"
+                style="width: 100%; padding: 15px; background: linear-gradient(135deg, #2e8b57, #3cb371); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 20px rgba(46, 139, 87, 0.2);">
+                Confirm Transfer
+            </button>
+            <a href="dashboard.html"
+                style="display: block; text-align: center; margin-top: 20px; color: #718096; text-decoration: none; font-weight: 500; font-size: 0.95rem;">Back
+                to Dashboard</a>
+        </form>
+    </div>
+
+    <!-- Processing Modal -->
+    <div id="processing-modal" class="modal hidden" style="background: rgba(0,0,0,0.8);">
+        <div class="modal-content" style="max-width: 400px; text-align: center; padding: 40px 20px;">
+            <div id="loader"
+                style="width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid #2e8b57; border-radius: 50%; margin: 0 auto 20px; animation: spin 1s linear infinite;">
+            </div>
+            <h3 id="process-title" style="margin-bottom: 10px;">Processing Payment...</h3>
+            <p id="process-msg">Please do not refresh the page.</p>
+            <button id="close-success-btn" class="nav-btn"
+                style="display: none; margin-top: 20px; width: 100%;">Done</button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        input:focus {
+            border-color: #2e8b57 !important;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="header.js"></script>
+    <script src="transfer.js"></script>
+</body>
+
+</html>

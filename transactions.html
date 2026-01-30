@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions - i-Monie</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+</head>
+
+<body style="padding-top: 80px;">
+    <div class="container">
+        <div class="transaction-header"
+            style="display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+            <h1 style="margin: 0;">All Transactions</h1>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section"
+            style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px; background: #f8f9fa; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span style="font-weight: 600; color: #4a5568;">Type:</span>
+                <select id="transaction-filter"
+                    style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e0; background: white; font-family: inherit; font-size: 0.9rem; cursor: pointer; outline: none;">
+                    <option value="all">All</option>
+                    <option value="income">Income</option>
+                    <option value="expenses">Expenses</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span style="font-weight: 600; color: #4a5568;">From:</span>
+                <input type="date" id="filter-start-date"
+                    style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e0; font-family: inherit; font-size: 0.9rem; outline: none;">
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span style="font-weight: 600; color: #4a5568;">To:</span>
+                <input type="date" id="filter-end-date"
+                    style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e0; font-family: inherit; font-size: 0.9rem; outline: none;">
+            </div>
+
+            <button id="clear-filters"
+                style="background: none; border: none; color: #e53e3e; font-weight: 600; cursor: pointer; font-size: 0.9rem; text-decoration: underline; padding: 0;">Clear
+                all</button>
+
+            <div style="margin-left: auto; color: #718096; font-size: 0.85rem; font-weight: 500;">
+                <span style="color: #2e8b57;">●</span> Newest First
+            </div>
+        </div>
+
+        <div class="transaction-container" style="width: 100%; max-width: 100%;">
+            <ul id="transaction-list"></ul>
+        </div>
+    </div>
+
+    <!-- custom confirm modal -->
+    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="modal-content">
+            <h3 id="confirm-title">Delete transaction</h3>
+            <p id="confirm-message">Are you sure you want to delete this transaction?</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel" class="modal-btn">Cancel</button>
+                <button id="confirm-ok" class="modal-btn modal-btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="header.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

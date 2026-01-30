@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i-Monie - Master Your Finances</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="landing-body">
+    <!-- Header will be injected by header.js -->
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">New: Real-time tracking enabled! 🚀</span>
+                <h1 class="hero-title">Take Control of Your <span>Financial Future</span></h1>
+                <p class="hero-subtitle">Track your expenses, manage your income, and reach your savings goals with our
+                    simple, intuitive, and beautiful expense tracker.</p>
+                <div class="hero-btns">
+                    <a href="signup.html" class="nav-btn hero-main-btn">Get Started for Free</a>
+                    <a href="#features" class="nav-link hero-sec-btn">Learn More <span
+                            style="font-size: 0.8rem;">▼</span></a>
+                </div>
+            </div>
+            <div class="hero-mockup">
+                <img src="hero_dashboard_mockup.png" alt="Dashboard Mockup">
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$12M+</div>
+                    <div class="stat-label">Expenses Tracked</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">User Satisfaction</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="section-header">
+                <h2 class="section-title">Everything you need to <span>succeed</span></h2>
+                <p class="section-desc">We've built the tools you need to stay on top of your money, so you can focus on
+                    what matters most.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-time Analytics</h3>
+                    <p class="feature-text">Visualize your spending patterns with beautiful, interactive charts that
+                        update as you go.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Bank-grade Security</h3>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-text">Your financial data is yours alone. We use the latest encryption to keep
+                        your records safe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Responsive Design</h3>
+                    <p class="feature-text">Access your dashboard from any device. Perfect for tracking on the go or
+                        deep dives at home.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-card">
+                <h2 class="cta-title">Ready to reach your goals?</h2>
+                <p class="cta-desc">Join thousands of people who are already saving more and stressing less. Sign up
+                    today in under 30 seconds.</p>
+                <a href="signup.html" class="nav-btn cta-main-btn">Create Free Account</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 60px 20px; text-align: center; background: #f8f9fa; border-top: 1px solid #e2e8f0;">
+        <div class="navbar-logo" style="justify-content: center; margin-bottom: 24px;">
+            i-Monie
+        </div>
+        <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px;">
+            <a href="#" class="nav-link">About</a>
+            <a href="#" class="nav-link">Privacy</a>
+            <a href="#" class="nav-link">Terms</a>
+            <a href="#" class="nav-link">Contact</a>
+        </div>
+        <p style="color: #718096; font-size: 0.9rem;">&copy; 2026 i-Monie Inc. All rights reserved.</p>
+    </footer>
+
+    <script src="header.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isAuthenticated = localStorage.getItem('authenticated') === 'true';
+            if (isAuthenticated) {
+                const heroBtns = document.querySelector('.hero-btns');
+                const ctaBtn = document.querySelector('.cta-card .nav-btn');
+
+                if (heroBtns) {
+                    heroBtns.innerHTML = `
+                        <a href="dashboard.html" class="nav-btn hero-main-btn">Go to Dashboard</a>
+                        <a href="#features" class="nav-link hero-sec-btn">Explore Features <span style="font-size: 0.8rem;">▼</span></a>
+                    `;
+                }
+
+                if (ctaBtn) {
+                    ctaBtn.href = 'dashboard.html';
+                    ctaBtn.textContent = 'Go to My Dashboard';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

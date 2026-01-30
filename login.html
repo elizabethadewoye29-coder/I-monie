@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - i-Monie</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+        <p>Please enter your details to log in</p>
+        <h1>Welcome Back</h1>
+
+        <form id="contact-details">
+            <div class="account-number">
+                <input type="text" id="accountNumber" placeholder="Account Number" maxlength="10" required>
+            </div>
+
+            <div class="password">
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="button" class="toggle-password-btn" id="togglePasswordLogin"
+                    aria-label="Toggle Password Visibility">
+                    <img src="eye-closed.svg" alt="Hide password" class="eye-icon" />
+                </button>
+            </div>
+
+            <div class="form-row remember-forgot">
+                <label class="remember">
+                    <input type="checkbox" id="rememberme" name="rememberme" value="rememberme" checked />
+                    <span>Remember me</span>
+                </label>
+
+                <a class="forgot" href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit">Log In</button>
+
+            <div id="login-msg" class="login-msg" aria-live="polite"></div>
+
+
+            <p>Don't have an account? <a href="signup.html"> Sign up</a></p>
+
+        </form>
+    </div>
+    <script>
+        // Toggle password visibility for login
+        const togglePasswordLogin = document.getElementById('togglePasswordLogin');
+        const passwordInput = document.getElementById('password');
+
+        if (togglePasswordLogin) {
+            togglePasswordLogin.addEventListener('click', function (e) {
+                e.preventDefault();
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                const img = this.querySelector('img');
+                img.src = type === 'password' ? 'eye-closed.svg' : 'eye-open.svg';
+                img.alt = type === 'password' ? 'Hide password' : 'Show password';
+            });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="header.js"></script>
+    <script src="login.js"></script>
+    <script src="google.js"></script>
+</body>
+
+</html>
